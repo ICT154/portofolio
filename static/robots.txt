@@ -1,0 +1,6 @@
+# allow crawling everything by default
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://ahmadghozali.my.id/sitemap.xml
