@@ -209,7 +209,8 @@
 								id="query-tag"
 								class="input"
 								type="text"
-								placeholder="e.g. TypeScript"
+								autocomplete="off"
+								placeholder="e.g. TypeScript…"
 								maxlength="32"
 								bind:value={tagFilter}
 							/>
@@ -221,6 +222,7 @@
 								class="input"
 								type="text"
 								inputmode="numeric"
+								autocomplete="off"
 								placeholder="12"
 								bind:value={limitFilter}
 							/>

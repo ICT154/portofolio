@@ -170,7 +170,10 @@
 		border: 1px solid var(--border);
 		border-left: 3px solid var(--accent);
 		border-radius: var(--radius);
-		background: var(--surface);
+		background: var(--surface-glass);
+		backdrop-filter: blur(10px);
+		-webkit-backdrop-filter: blur(10px);
+		box-shadow: inset 0 1px 0 var(--surface-highlight);
 		padding: 1.25rem;
 	}
 
@@ -194,19 +197,26 @@
 	.telemetry-actions {
 		display: flex;
 		align-items: center;
-		gap: 0.75rem;
+		gap: 0.25rem;
 	}
 
 	.action-btn,
 	.action-link {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2rem;
+		padding: 0.2rem 0.5rem;
+		border-radius: var(--radius);
 		font-size: 0.8125rem;
 		font-weight: 500;
 		color: var(--muted);
 		text-decoration: none;
+		transition:
+			color var(--dur-fast) var(--ease-out),
+			background-color var(--dur-fast) var(--ease-out);
 	}
 
 	.action-btn {
-		padding: 0;
 		border: 0;
 		background: transparent;
 	}
@@ -214,6 +224,7 @@
 	.action-btn:hover,
 	.action-link:hover {
 		color: var(--accent);
+		background: var(--surface-2);
 	}
 
 	.action-btn:disabled {

@@ -4,6 +4,7 @@
 	import { page } from '$app/state';
 	import { slide } from 'svelte/transition';
 	import { navigation, site } from '#lib/config/site';
+	import MotionToggle from './MotionToggle.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
 
 	let menuOpen = $state(false);
@@ -43,10 +44,14 @@
 					{item.label}
 				</a>
 			{/each}
-			<ThemeToggle />
+			<div class="header-controls">
+				<MotionToggle />
+				<ThemeToggle />
+			</div>
 		</nav>
 
 		<div class="mobile-controls">
+			<MotionToggle />
 			<ThemeToggle />
 			<button
 				type="button"
@@ -108,10 +113,17 @@
 </header>
 
 <style>
+	.header-controls {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		margin-left: 0.25rem;
+	}
+
 	.mobile-controls {
 		display: none;
 		align-items: center;
-		gap: 0.5rem;
+		gap: 0.4rem;
 	}
 
 	.menu-toggle {

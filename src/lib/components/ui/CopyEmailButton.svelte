@@ -4,6 +4,10 @@
 	let copied = $state(false);
 	let timer: ReturnType<typeof setTimeout> | undefined;
 
+	$effect(() => {
+		return () => clearTimeout(timer);
+	});
+
 	async function copy() {
 		try {
 			await navigator.clipboard.writeText(email);
@@ -26,6 +30,9 @@
 >
 	{copied ? 'Copied' : 'Copy'}
 </button>
+<span class="visually-hidden" role="status" aria-live="polite">
+	{copied ? `${email} copied to clipboard` : ''}
+</span>
 
 <style>
 	.copy-email {

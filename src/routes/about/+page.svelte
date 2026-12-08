@@ -382,9 +382,19 @@
 	}
 
 	.principle a {
-		color: var(--muted);
-		text-decoration: none;
+		color: var(--accent);
+		text-decoration: underline;
+		text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+		text-underline-offset: 0.25em;
 		margin-top: auto;
+		align-self: start;
+		transition:
+			color var(--dur-fast) var(--ease-out),
+			text-decoration-color var(--dur-fast) var(--ease-out);
+	}
+
+	.principle a:hover {
+		text-decoration-color: var(--accent);
 	}
 
 	.toolbox {

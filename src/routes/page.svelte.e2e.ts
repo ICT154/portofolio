@@ -25,6 +25,7 @@ test('home renders with security headers and zero console/CSP errors', async ({ 
 		'content',
 		'https://ahmadghozali.my.id/og-image.png'
 	);
+	await expect(page.locator('.telemetry-bg canvas')).toBeAttached();
 	await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
 	expect(errors).toEqual([]);
 });
@@ -68,12 +69,32 @@ test('theme toggle updates data-theme and persists across reload', async ({ page
 	expect(persisted).toBe(toggled);
 });
 
+test('motion toggle pauses background animation and persists across reload', async ({ page }) => {
+	await page.goto('/');
+	const bg = page.locator('.telemetry-bg');
+	await expect(bg).toHaveAttribute('data-motion', 'active');
+
+	const pauseBtn = page
+		.locator('.desktop-nav')
+		.getByRole('button', { name: /pause background animation/i });
+	await pauseBtn.click();
+
+	await expect(bg).toHaveAttribute('data-motion', 'paused');
+	await expect(
+		page.locator('.desktop-nav').getByRole('button', { name: /resume background animation/i })
+	).toHaveAttribute('aria-pressed', 'true');
+
+	await page.reload();
+	await expect(bg).toHaveAttribute('data-motion', 'paused');
+});
+
 test('project detail renders case study content and Mermaid SVG', async ({ page }) => {
 	const errors: string[] = [];
 	page.on('pageerror', (err) => errors.push(err.message));
 
 	await page.setViewportSize({ width: 1280, height: 800 });
 	await page.goto('/projects/elysia-whatsapp-bot');
+	await expect(page.locator('.telemetry-bg')).toHaveClass(/quiet/);
 	await expect(page.getByRole('heading', { level: 1 })).toContainText('Elysia WhatsApp Bot API');
 	await expect(page.getByRole('heading', { name: 'Architecture' })).toBeVisible();
 	await expect(page.getByRole('complementary', { name: 'On this page' })).toBeVisible();

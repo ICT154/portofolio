@@ -64,11 +64,14 @@
 		margin-bottom: 0.25rem;
 		border: 1px solid var(--border);
 		border-left: 3px solid var(--accent);
-		background: var(--surface);
+		background: var(--surface-glass);
+		backdrop-filter: blur(10px);
+		-webkit-backdrop-filter: blur(10px);
+		box-shadow: inset 0 1px 0 var(--surface-highlight);
 	}
 
 	.project-entry:hover {
-		background: var(--surface);
+		background: var(--surface-glass);
 	}
 
 	.project-entry.featured:hover {

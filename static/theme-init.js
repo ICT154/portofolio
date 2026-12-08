@@ -15,6 +15,6 @@
 
 	var meta = document.querySelector('meta[name="theme-color"]');
 	if (meta) {
-		meta.setAttribute('content', theme === 'dark' ? '#09090b' : '#fafafa');
+		meta.setAttribute('content', theme === 'dark' ? '#0d1412' : '#ecefea');
 	}
 })();

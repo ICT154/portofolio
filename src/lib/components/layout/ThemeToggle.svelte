@@ -8,7 +8,7 @@
 		document.documentElement.dataset.theme = next;
 		const meta = document.querySelector('meta[name="theme-color"]');
 		if (meta) {
-			meta.setAttribute('content', next === 'dark' ? '#09090b' : '#fafafa');
+			meta.setAttribute('content', next === 'dark' ? '#0d1412' : '#ecefea');
 		}
 	}
 

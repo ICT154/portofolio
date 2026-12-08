@@ -189,7 +189,10 @@
 		padding: 1.1rem 1.25rem;
 		border: 1px solid var(--border);
 		border-radius: var(--radius);
-		background: var(--surface);
+		background: var(--surface-glass);
+		backdrop-filter: blur(10px);
+		-webkit-backdrop-filter: blur(10px);
+		box-shadow: inset 0 1px 0 var(--surface-highlight);
 	}
 
 	.availability-text {
